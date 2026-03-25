@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>全球支付行业全景研究</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#0f1117;color:#e2e8f0;font-size:14px;line-height:1.65}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0d1b2a 0%,#1a2744 40%,#0d2137 70%,#1a1040 100%);padding:48px 40px 36px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.06)}
+.hero::before{content:'';position:absolute;right:-100px;top:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(99,102,241,0.08) 0%,transparent 70%)}
+.hero::after{content:'';position:absolute;left:30%;bottom:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(16,185,129,0.06) 0%,transparent 70%)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);border-radius:20px;padding:4px 14px;font-size:11px;letter-spacing:1px;margin-bottom:16px;color:#a5b4fc}
+.hero h1{font-size:30px;font-weight:800;margin-bottom:8px;background:linear-gradient(135deg,#fff,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:#94a3b8;font-size:13px;margin-bottom:24px}
+.hero-kpis{display:flex;gap:28px;flex-wrap:wrap}
+.kpi{text-align:center}
+.kpi-v{font-size:22px;font-weight:800;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.kpi-l{font-size:11px;color:#64748b;margin-top:2px}
+
+/* Nav */
+.nav{background:#151b28;border-bottom:1px solid rgba(255,255,255,0.06);padding:0 32px;display:flex;gap:0;overflow-x:auto;position:sticky;top:0;z-index:200}
+.nav a{padding:14px 16px;font-size:13px;color:#64748b;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;cursor:pointer}
+.nav a:hover,.nav a.active{color:#a5b4fc;border-bottom-color:#6366f1}
+
+/* Layout */
+.container{max-width:1140px;margin:0 auto;padding:28px 20px}
+.section{background:#151b28;border-radius:14px;padding:28px;margin-bottom:24px;border:1px solid rgba(255,255,255,0.07)}
+.section-hd{font-size:17px;font-weight:800;color:#e2e8f0;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:10px}
+.section-hd .ico{width:32px;height:32px;border-radius:8px;background:rgba(99,102,241,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+
+/* Matrix */
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mbox{border-radius:12px;padding:18px;border:1px solid}
+.mbox h3{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.mbox ul{padding-left:16px}
+.mbox li{font-size:12px;color:#94a3b8;margin-bottom:4px}
+.mb1{background:rgba(59,130,246,0.06);border-color:rgba(59,130,246,0.2)}
+.mb2{background:rgba(16,185,129,0.06);border-color:rgba(16,185,129,0.2)}
+.mb3{background:rgba(139,92,246,0.06);border-color:rgba(139,92,246,0.2)}
+.mb4{background:rgba(245,158,11,0.06);border-color:rgba(245,158,11,0.2)}
+.mb5{background:rgba(236,72,153,0.06);border-color:rgba(236,72,153,0.2);grid-column:1/-1}
+
+/* Tabs */
+.tab-wrap{display:flex;gap:0;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,0.07);margin-bottom:24px;gap:4px 0}
+.tab-btn{padding:9px 14px;font-size:12px;color:#64748b;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;border-radius:6px 6px 0 0}
+.tab-btn.active{color:#a5b4fc;border-bottom-color:#6366f1;font-weight:700;background:rgba(99,102,241,0.08)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* Company card */
+.co-hdr{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.co-logo{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;flex-shrink:0;letter-spacing:-0.5px}
+.co-name{font-size:17px;font-weight:800;color:#f1f5f9}
+.co-en{font-size:12px;color:#64748b;margin-top:2px}
+.co-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{padding:2px 9px;border-radius:10px;font-size:11px;font-weight:600;border:1px solid}
+.t1{background:rgba(59,130,246,0.1);color:#60a5fa;border-color:rgba(59,130,246,0.2)}
+.t2{background:rgba(16,185,129,0.1);color:#34d399;border-color:rgba(16,185,129,0.2)}
+.t3{background:rgba(139,92,246,0.1);color:#a78bfa;border-color:rgba(139,92,246,0.2)}
+.t4{background:rgba(245,158,11,0.1);color:#fbbf24;border-color:rgba(245,158,11,0.2)}
+.t5{background:rgba(236,72,153,0.1);color:#f472b6;border-color:rgba(236,72,153,0.2)}
+.t6{background:rgba(99,102,241,0.1);color:#818cf8;border-color:rgba(99,102,241,0.2)}
+
+.co-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.co-blk{background:#1e2535;border-radius:10px;padding:16px;border:1px solid rgba(255,255,255,0.05)}
+.co-blk-t{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.co-blk p,.co-blk li{font-size:12px;color:#94a3b8;line-height:1.65}
+.co-blk ul{padding-left:15px}
+.co-blk strong{color:#cbd5e1}
+
+.exec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.exec{background:#252f42;border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:11px}
+.exec-name{font-weight:700;font-size:13px;color:#e2e8f0}
+.exec-role{font-size:11px;color:#6366f1;margin-top:2px}
+.exec-bg{font-size:11px;color:#64748b;margin-top:4px;line-height:1.5}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#1e2535;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:4px 10px;font-size:11px;color:#94a3b8}
+
+/* Crypto special */
+.crypto-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(139,92,246,0.2));border:1px solid rgba(139,92,246,0.3);border-radius:6px;padding:2px 8px;font-size:11px;color:#c4b5fd;font-weight:600}
+.hot-badge{background:linear-gradient(135deg,rgba(239,68,68,0.2),rgba(245,158,11,0.2));border-color:rgba(245,158,11,0.3);color:#fbbf24}
+.acq-badge{background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(59,130,246,0.2));border-color:rgba(59,130,246,0.3);color:#34d399}
+
+/* Compare table */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:800px}
+th{background:#1e2535;padding:10px 12px;text-align:left;font-weight:700;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid rgba(255,255,255,0.07)}
+td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:middle;color:#94a3b8}
+td strong{color:#cbd5e1}
+tr:hover td{background:rgba(255,255,255,0.02)}
+.star{color:#fbbf24}
+
+/* Factors */
+.factor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fcard{background:#1e2535;border-radius:10px;padding:16px;border-left:3px solid}
+.fcard h4{font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:6px}
+.fcard p{font-size:12px;color:#94a3b8}
+
+/* Global cards */
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gcard{border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:16px;background:#1e2535}
+.gcard h4{font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+
+/* Stablecoin ecosystem */
+.eco-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.eco-box{background:#1e2535;border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,0.06)}
+.eco-icon{font-size:24px;margin-bottom:6px}
+.eco-name{font-size:12px;font-weight:700;color:#e2e8f0}
+.eco-role{font-size:11px;color:#64748b;margin-top:3px}
+
+.note{background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.2);border-radius:8px;padding:12px 16px;font-size:12px;color:#94a3b8;margin-top:16px}
+.note strong{color:#fbbf24}
+
+.insight{background:linear-gradient(135deg,rgba(99,102,241,0.08),rgba(139,92,246,0.06));border:1px solid rgba(139,92,246,0.2);border-radius:10px;padding:16px;margin-top:16px}
+.insight p{font-size:13px;color:#a5b4fc;line-height:1.7}
+
+@media(max-width:640px){
+  .matrix,.co-grid,.exec-grid,.factor-grid,.gcards,.eco-row{grid-template-columns:1fr}
+  .mb5{grid-column:1}
+  .hero{padding:28px 16px}
+  .container{padding:16px 12px}
+  .section{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">🌐 全球支付行业全景 · 含加密支付 · 2025</div>
+  <h1>全球支付行业深度研究报告</h1>
+  <p>国内传统支付 · 跨境支付 · 稳定币 · 加密支付基础设施 · 全维度覆盖</p>
+  <div class="hero-kpis">
+    <div class="kpi"><div class="kpi-v">27.6万亿</div><div class="kpi-l">2024稳定币支付额（美元）</div></div>
+    <div class="kpi"><div class="kpi-v">2125亿</div><div class="kpi-l">2024全球跨境支付规模（美元）</div></div>
+    <div class="kpi"><div class="kpi-v">7.5万亿</div><div class="kpi-l">2024中国跨境数字支付（人民币）</div></div>
+    <div class="kpi"><div class="kpi-v">240亿+</div><div class="kpi-l">稳定币市值（美元）</div></div>
+  </div>
+</div>
+
+<div class="nav">
+  <a class="active" onclick="showSec('overview')">🗺 行业地图</a>
+  <a onclick="showSec('cn')">🇨🇳 国内支付</a>
+  <a onclick="showSec('cross')">🌐 跨境支付</a>
+  <a onclick="showSec('crypto')">₿ 加密支付</a>
+  <a onclick="showSec('compare')">📊 对比分析</a>
+  <a onclick="showSec('factors')">🔑 成功因素</a>
+</div>
+
+<div class="container">
+
+<!-- ===== 行业地图 ===== -->
+<div id="sec-overview">
+<div class="section">
+  <div class="section-hd"><div class="ico">🗺</div>支付行业六象限全景地图</div>
+  <div class="matrix">
+    <div class="mbox mb1">
+      <h3 style="color:#60a5fa">🏭 国内 B2B（商户收单）</h3>
+      <ul>
+        <li><strong style="color:#cbd5e1">拉卡拉</strong> — A股龙头，POS收单霸主</li>
+        <li><strong style="color:#cbd5e1">汇付天下</strong> — 港股，商户SaaS+收单</li>
+        <li><strong style="color:#cbd5e1">嘉联支付</strong> — 新国都旗下，线下+跨境</li>
+        <li><strong style="color:#cbd5e1">易宝支付</strong> — 行业垂直（航空/教育）</li>
+        <li><strong style="color:#cbd5e1">通联支付</strong> — 背靠银联，行业深耕</li>
+        <li><strong style="color:#cbd5e1">收钱吧</strong> — 聚合支付新势力</li>
+      </ul>
+    </div>
+    <div class="mbox mb2">
+      <h3 style="color:#34d399">👤 国内 B2C（个人消费）</h3>
+      <ul>
+        <li><strong style="color:#cbd5e1">支付宝/蚂蚁</strong> — 绝对第一，10亿用户</li>
+        <li><strong style="color:#cbd5e1">微信支付/财付通</strong> — 社交支付第二</li>
+        <li><strong style="color:#cbd5e1">云闪付/银联</strong> — 国家队，线下强</li>
+        <li><strong style="color:#cbd5e1">京东支付</strong> — 电商闭环内C端</li>
+        <li><strong style="color:#cbd5e1">美团支付</strong> — 本地生活消费闭环</li>
+      </ul>
+      <p style="font-size:11px;color:#ef4444;margin-top:8px">⚠️ 支付宝+微信双寡头垄断，独立玩家极难切入</p>
+    </div>
+    <div class="mbox mb3">
+      <h3 style="color:#a78bfa">🌐 跨境 B2B（外贸/企业）</h3>
+      <ul>
+        <li><strong style="color:#cbd5e1">XTransfer</strong> — B2B外贸第一，独角兽</li>
+        <li><strong style="color:#cbd5e1">连连数字</strong> — 港股，60+牌照，体量最大</li>
+        <li><strong style="color:#cbd5e1">PingPong</strong> — 电商卖家最爱</li>
+        <li><strong style="color:#cbd5e1">万里汇</strong> — 蚂蚁系，阿里生态</li>
+        <li><strong style="color:#cbd5e1">Airwallex</strong> — 澳洲起家，企业全球账户</li>
+        <li><strong style="color:#cbd5e1">iPayLinks艾贝盈</strong> — 中小跨境商家</li>
+      </ul>
+    </div>
+    <div class="mbox mb4">
+      <h3 style="color:#fbbf24">🛒 跨境 B2C（个人收款/出境）</h3>
+      <ul>
+        <li><strong style="color:#cbd5e1">Payoneer</strong> — 自由职业者/小卖家</li>
+        <li><strong style="color:#cbd5e1">PayPal</strong> — 全球C端，已持国内牌照</li>
+        <li><strong style="color:#cbd5e1">Wise</strong> — 透明低费跨境汇款</li>
+        <li><strong style="color:#cbd5e1">支付宝国际</strong> — 出境游消费</li>
+        <li><strong style="color:#cbd5e1">Remitly</strong> — 移民汇款专家</li>
+      </ul>
+    </div>
+    <div class="mbox mb5">
+      <h3 style="color:#f472b6">₿ 加密支付（稳定币基础设施 · 最热赛道）</h3>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px">
+        <div>
+          <p style="font-size:11px;font-weight:700;color:#f472b6;margin-bottom:4px">稳定币发行</p>
+          <p style="font-size:11px;color:#94a3b8">Circle (USDC) · Tether (USDT) · PayPal PYUSD</p>
+        </div>
+        <div>
+          <p style="font-size:11px;font-weight:700;color:#f472b6;margin-bottom:4px">基础设施</p>
+          <p style="font-size:11px;color:#94a3b8">Fireblocks · Bridge(Stripe收购) · ZeroHash</p>
+        </div>
+        <div>
+          <p style="font-size:11px;font-weight:700;color:#f472b6;margin-bottom:4px">企业级支付</p>
+          <p style="font-size:11px;color:#94a3b8">BVNK → 已被Mastercard18亿美元收购 · Yellow Card · Conduit</p>
+        </div>
+        <div>
+          <p style="font-size:11px;font-weight:700;color:#f472b6;margin-bottom:4px">消费者加密卡</p>
+          <p style="font-size:11px;color:#94a3b8">RedotPay · Crypto.com · Wirex · MoonPay</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="insight"><p>💡 <strong>2025最大趋势：</strong>稳定币支付从"实验"进入"规模化落地"。2024年稳定币支付额达27.6万亿美元（超过Visa+Mastercard之和）；Stripe以11亿美元收购Bridge，Mastercard以18亿美元收购BVNK，传统巨头开始用真金白银押注加密支付基础设施。这一赛道正在重塑全球支付格局。</p></div>
+</div>
+</div>
+
+<!-- ===== 国内支付 ===== -->
+<div id="sec-cn" style="display:none">
+<div class="section">
+  <div class="section-hd"><div class="ico">🇨🇳</div>国内支付公司深度分析</div>
+  <div class="tab-wrap">
+    <button class="tab-btn active" onclick="showTab('cn','c1')">汇付天下</button>
+    <button class="tab-btn" onclick="showTab('cn','c2')">嘉联支付</button>
+    <button class="tab-btn" onclick="showTab('cn','c3')">易宝支付</button>
+    <button class="tab-btn" onclick="showTab('cn','c4')">拉卡拉</button>
+    <button class="tab-btn" onclick="showTab('cn','c5')">收钱吧</button>
+  </div>
+
+  <!-- 汇付天下 -->
+  <div id="tab-cn-c1" class="tab-content active">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#d97706,#b45309)">汇付</div>
+      <div>
+        <div class="co-name">汇付天下有限公司</div>
+        <div class="co-en">Huifu · 港股上市 1806.HK · 独立第三方支付老牌机构</div>
+        <div class="co-tags"><span class="tag t1">国内B2B</span><span class="tag t4">港股上市</span><span class="tag t2">跨境拓展</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk">
+        <div class="co-blk-t">📋 基本信息</div>
+        <p><strong>成立：</strong>2006年 · 总部：上海</p>
+        <p><strong>上市：</strong>2018年6月 港交所（港股支付第一股）</p>
+        <p><strong>2024H1：</strong>营收10.83亿，净利润2.57亿（净利同增27.86%）</p>
+        <p><strong>核心业务：</strong>线下收单SaaS、商户管理、跨境支付</p>
+      </div>
+      <div class="co-blk">
+        <div class="co-blk-t">⚡ 竞争分析</div>
+        <ul>
+          <li>✅ 商户SaaS收入占比提升，商业模式健康</li>
+          <li>✅ 近年主动上调费率（0.99%→2.49%），提升盈利质量</li>
+          <li>✅ 2022年底宣布发力跨境支付，二次成长曲线</li>
+          <li>❌ 国内传统收单受数字支付冲击，规模承压</li>
+          <li>❌ 跨境业务起步较晚，先发优势弱</li>
+        </ul>
+      </div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px">
+      <div class="co-blk-t">👤 核心高管</div>
+      <div class="exec-grid" style="grid-template-columns:1fr 1fr">
+        <div class="exec"><div class="exec-name">周晔</div><div class="exec-role">创始人 / 董事长</div><div class="exec-bg">支付宝早期核心团队成员，20年+支付行业经验，曾主导多项收单产品创新</div></div>
+        <div class="exec"><div class="exec-name">孙达鑫</div><div class="exec-role">CEO</div><div class="exec-bg">金融科技与支付行业资深管理者，负责日常运营及跨境业务拓展战略</div></div>
+      </div>
+    </div>
+    <div class="co-blk"><div class="co-blk-t">🏦 投资方</div><div class="chips"><span class="chip">高盛</span><span class="chip">红杉资本</span><span class="chip">沙丘资本</span><span class="chip">港股公众股东</span></div></div>
+  </div>
+
+  <!-- 嘉联支付 -->
+  <div id="tab-cn-c2" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#0891b2,#0e7490)">嘉联</div>
+      <div>
+        <div class="co-name">嘉联支付有限公司（新国都旗下）</div>
+        <div class="co-en">Joylink / Paykka · 国内收单+跨境双线布局</div>
+        <div class="co-tags"><span class="tag t1">国内B2B收单</span><span class="tag t3">跨境新品牌Paykka</span><span class="tag t4">母公司A股</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk">
+        <div class="co-blk-t">📋 基本信息</div>
+        <p><strong>母公司：</strong>新国都（深交所：002948）</p>
+        <p><strong>2024H1：</strong>营收10.83亿，净利2.57亿，净利同增27.86%</p>
+        <p><strong>牌照：</strong>卢森堡PI、香港MSO、美国MSB</p>
+        <p><strong>跨境品牌：</strong>Paykka — 海外本地收单+B2B外贸收款</p>
+      </div>
+      <div class="co-blk">
+        <div class="co-blk-t">⚡ 竞争分析</div>
+        <ul>
+          <li>✅ 母公司上市，资金来源稳定</li>
+          <li>✅ 国内POS收单基本盘扎实，现金流强</li>
+          <li>✅ 硬件出海+软件支付双轮驱动</li>
+          <li>✅ 已具备欧美港三地牌照，合规先行</li>
+          <li>❌ Paykka品牌知名度尚处起步阶段</li>
+          <li>❌ 跨境竞争激烈，差异化需持续强化</li>
+        </ul>
+      </div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px">
+      <div class="co-blk-t">👤 核心高管</div>
+      <div class="exec-grid" style="grid-template-columns:1fr">
+        <div class="exec"><div class="exec-name">鲁志军</div><div class="exec-role">新国都董事长</div><div class="exec-bg">POS收单设备及支付行业背景，主导公司"硬件+软件+跨境"三位一体战略转型，积极推动Paykka品牌全球布局</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 易宝支付 -->
+  <div id="tab-cn-c3" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#dc2626,#991b1b)">易宝</div>
+      <div>
+        <div class="co-name">易宝支付有限公司</div>
+        <div class="co-en">YeePay · 中国行业垂直支付先驱</div>
+        <div class="co-tags"><span class="tag t1">国内B2B垂直</span><span class="tag t2">首批跨境试点</span><span class="tag t6">银联+京东股东</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk">
+        <div class="co-blk-t">📋 基本信息</div>
+        <p><strong>成立：</strong>2003年 · 总部：北京</p>
+        <p><strong>第一批：</strong>2011年首批央行支付牌照；2013年首批跨境外汇支付试点</p>
+        <p><strong>战略股东：</strong>银联（中国银联战略入股）、京东（战略投资）</p>
+        <p><strong>核心赛道：</strong>航空/保险/教育/游戏/公用事业行业垂直支付</p>
+      </div>
+      <div class="co-blk">
+        <div class="co-blk-t">⚡ 竞争分析</div>
+        <ul>
+          <li>✅ 20年行业深耕，航空/教育客户粘性极强</li>
+          <li>✅ 银联+京东双重战略背书，资源优厚</li>
+          <li>✅ 行业定制化服务，非银行正面竞争对象</li>
+          <li>✅ 首批跨境外汇支付试点，合规起点高</li>
+          <li>❌ 未上市，规模扩张受限</li>
+          <li>❌ 品牌C端认知弱，主要依赖B端客户</li>
+        </ul>
+      </div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px">
+      <div class="co-blk-t">👤 核心高管</div>
+      <div class="exec-grid" style="grid-template-columns:1fr 1fr">
+        <div class="exec"><div class="exec-name">唐彬森</div><div class="exec-role">创始人 / CEO</div><div class="exec-bg">清华大学计算机系。中国最早一批互联网创业者；同时创立元气森林（亿元身家），是中国少有的科技+消费双领域成功创业者</div></div>
+        <div class="exec"><div class="exec-name">刘志浩</div><div class="exec-role">总裁</div><div class="exec-bg">支付行业深度从业者，主导易宝支付在行业垂直赛道的深度定制化战略落地</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 拉卡拉 -->
+  <div id="tab-cn-c4" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)">拉卡</div>
+      <div>
+        <div class="co-name">拉卡拉支付股份有限公司</div>
+        <div class="co-en">Lakala · A股支付第一股 · POS线下收单龙头</div>
+        <div class="co-tags"><span class="tag t1">国内B2B收单龙头</span><span class="tag t4">A股上市 300773</span><span class="tag t2">跨境拓展</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk">
+        <div class="co-blk-t">📋 基本信息</div>
+        <p><strong>成立：</strong>2005年 · 总部：北京</p>
+        <p><strong>上市：</strong>2019年 深交所（A股支付第一股）</p>
+        <p><strong>2024H1：</strong>营收29.82亿（营收规模最大上市支付机构）</p>
+        <p><strong>跨境：</strong>覆盖100+国家，累计服务商户9万+家，跨境规模214亿元</p>
+      </div>
+      <div class="co-blk">
+        <div class="co-blk-t">⚡ 竞争分析</div>
+        <ul>
+          <li>✅ 营收规模最大的上市支付机构，线下网络壁垒深厚</li>
+          <li>✅ 跨境支付布局积极，已覆盖100+国家</li>
+          <li>✅ 联想集团战略股东，资源背书强</li>
+          <li>❌ 近年净利润承压（2024H1归母净利同降17.98%）</li>
+          <li>❌ 国内传统收单存量竞争激烈，增长见顶</li>
+        </ul>
+      </div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px">
+      <div class="co-blk-t">👤 核心高管</div>
+      <div class="exec-grid" style="grid-template-columns:1fr 1fr">
+        <div class="exec"><div class="exec-name">孙陶然</div><div class="exec-role">创始人 / 前董事长</div><div class="exec-bg">联想系背景，将拉卡拉从便民服务转型为支付公司，完成A股上市</div></div>
+        <div class="exec"><div class="exec-name">贾东亮</div><div class="exec-role">现任董事长</div><div class="exec-bg">主导公司从传统POS收单向数字化、跨境方向转型</div></div>
+      </div>
+    </div>
+    <div class="co-blk"><div class="co-blk-t">🏦 战略股东</div><div class="chips"><span class="chip">联想集团</span><span class="chip">西藏旅游（控股股东）</span><span class="chip">公众股东（A股）</span></div></div>
+  </div>
+
+  <!-- 收钱吧 -->
+  <div id="tab-cn-c5" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#059669,#047857)">收钱</div>
+      <div>
+        <div class="co-name">上海收钱吧互联网科技股份有限公司</div>
+        <div class="co-en">Shouqianba · 聚合支付新势力 · 独角兽</div>
+        <div class="co-tags"><span class="tag t1">聚合支付</span><span class="tag t6">独角兽</span><span class="tag t2">SaaS化</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk">
+        <div class="co-blk-t">📋 基本信息</div>
+        <p><strong>成立：</strong>2014年 · 总部：上海</p>
+        <p><strong>定位：</strong>聚合支付先驱，将微信支付/支付宝/银联等多个支付渠道统一接入，服务于中小商户</p>
+        <p><strong>融资：</strong>D轮完成，估值超10亿美元（独角兽）</p>
+        <p><strong>服务：</strong>800万+商户，覆盖餐饮/零售/酒店等场景</p>
+      </div>
+      <div class="co-blk">
+        <div class="co-blk-t">⚡ 竞争分析</div>
+        <ul>
+          <li>✅ 聚合支付赛道开拓者，先发优势明显</li>
+          <li>✅ SaaS化转型，从收费工具变收单+经营管理平台</li>
+          <li>✅ 阿里巴巴战略投资，获得流量与生态支持</li>
+          <li>❌ 聚合支付本质是中间层，受上游支付宝/微信制约</li>
+          <li>❌ 国内竞争对手众多（有赞、美团等）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px">
+      <div class="co-blk-t">👤 核心高管</div>
+      <div class="exec-grid" style="grid-template-columns:1fr 1fr">
+        <div class="exec"><div class="exec-name">解晓东</div><div class="exec-role">创始人 / CEO</div><div class="exec-bg">连续创业者，敏锐发现中小商户的聚合支付痛点，从零构建了中国最大的独立聚合支付平台</div></div>
+        <div class="exec"><div class="exec-name">李吉锋</div><div class="exec-role">CTO</div><div class="exec-bg">技术背景，主导平台稳定性及SaaS能力建设，支撑千万级商户并发交易</div></div>
+      </div>
+    </div>
+    <div class="co-blk"><div class="co-blk-t">🏦 投资方</div><div class="chips"><span class="chip">阿里巴巴（战略投资）</span><span class="chip">红杉资本</span><span class="chip">光速中国</span><span class="chip">高盛</span></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== 跨境支付 ===== -->
+<div id="sec-cross" style="display:none">
+<div class="section">
+  <div class="section-hd"><div class="ico">🌐</div>跨境支付公司深度分析</div>
+  <div class="tab-wrap">
+    <button class="tab-btn active" onclick="showTab('cross','x1')">连连数字</button>
+    <button class="tab-btn" onclick="showTab('cross','x2')">PingPong</button>
+    <button class="tab-btn" onclick="showTab('cross','x3')">XTransfer</button>
+    <button class="tab-btn" onclick="showTab('cross','x4')">Airwallex</button>
+    <button class="tab-btn" onclick="showTab('cross','x5')">万里汇</button>
+    <button class="tab-btn" onclick="showTab('cross','x6')">Payoneer</button>
+    <button class="tab-btn" onclick="showTab('cross','x7')">Wise</button>
+    <button class="tab-btn" onclick="showTab('cross','x8')">寻汇SUNRATE</button>
+  </div>
+
+  <!-- 连连 -->
+  <div id="tab-cross-x1" class="tab-content active">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#dc2626,#b91c1c)">连连</div>
+      <div>
+        <div class="co-name">连连数字科技股份有限公司</div>
+        <div class="co-en">LianLian Digital · 跨境支付第一股 · 港交所 2598.HK</div>
+        <div class="co-tags"><span class="tag t3">B2B跨境</span><span class="tag t4">港股上市</span><span class="tag t1">64项牌照</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2009年 · 总部：杭州</p><p><strong>规模：</strong>服务320万+商户，覆盖100+国家，支持130+币种</p><p><strong>牌照：</strong>64项（美国全境+英国+新加坡+中国内地+香港，全球最广）</p><p><strong>营收：</strong>10.28亿元（2023），TPV约1.31万亿元（2023年前三季度）</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 核心优势</div><ul><li>✅ 全球唯一在美国所有州持牌的中国跨境支付公司</li><li>✅ 与美国运通合资成立连通，拥有清算牌照</li><li>✅ 已港股上市，品牌背书强</li><li>✅ LOOP AI集成DeepSeek，赋能商家运营</li><li>❌ 连通子公司连续亏损拖累整体利润</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">章征宇</div><div class="exec-role">董事长·创始人</div><div class="exec-bg">中国第一代手机充值系统发明人，国内移动支付拓荒者，转型跨境支付后带领公司上市</div></div><div class="exec"><div class="exec-name">沈恩光</div><div class="exec-role">连连国际CEO</div><div class="exec-bg">主导跨境支付全球化战略，重点布局东南亚/中东/拉美新兴市场</div></div><div class="exec"><div class="exec-name">连连国际管理团队</div><div class="exec-role">全球运营</div><div class="exec-bg">来自PayPal、Visa、蚂蚁等国际支付机构的资深人才</div></div></div></div>
+    <div class="co-blk"><div class="co-blk-t">🏦 投资方</div><div class="chips"><span class="chip">光大投资</span><span class="chip">博裕景泰</span><span class="chip">红杉资本</span><span class="chip">中金公司</span><span class="chip">摩根大通（联席保荐）</span></div></div>
+  </div>
+
+  <!-- PingPong -->
+  <div id="tab-cross-x2" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#2563eb,#1d4ed8)">PP</div>
+      <div>
+        <div class="co-name">杭州乒乓智能技术有限公司</div>
+        <div class="co-en">PingPong · 跨境电商卖家首选 · 低费率利器</div>
+        <div class="co-tags"><span class="tag t3">B2B跨境电商</span><span class="tag t2">60+全球牌照</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2015年 · 总部：杭州</p><p><strong>牌照：</strong>全球60+；2021年收购国内持牌机构，获中国内地牌照</p><p><strong>特点：</strong>受中美两国监管，合规性强；以低费率打开市场</p><p><strong>用户群：</strong>亚马逊/eBay/Shopify等平台的中国跨境卖家</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么做得好</div><ul><li>✅ 亚马逊卖家中口碑最强，几乎0提现费</li><li>✅ 受中美两国监管，合规背书强</li><li>✅ 产品极简，卖家上手快</li><li>✅ IDG、Fidelity等顶级机构投资，背书强</li><li>❌ 未上市，IPO多次受阻</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">陈宇</div><div class="exec-role">创始人·CEO</div><div class="exec-bg">被称跨境支付"两宇"之一（另一位是连连章征宇）；浙大系背景，技术驱动产品，精准切中卖家低费率痛点</div></div><div class="exec"><div class="exec-name">技术团队</div><div class="exec-role">核心骨干</div><div class="exec-bg">来自阿里巴巴、蚂蚁金服、银联等机构，具备深厚支付技术积累</div></div><div class="exec"><div class="exec-name">全球合规团队</div><div class="exec-role">合规负责人</div><div class="exec-bg">60+牌照维护需要各国本地合规专家支撑，是PingPong最重要的隐性竞争力</div></div></div></div>
+    <div class="co-blk"><div class="co-blk-t">🏦 投资方</div><div class="chips"><span class="chip">Fidelity富达</span><span class="chip">IDG资本</span><span class="chip">广发证券</span><span class="chip">中金公司</span></div></div>
+  </div>
+
+  <!-- XTransfer -->
+  <div id="tab-cross-x3" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#059669,#047857)">XT</div>
+      <div>
+        <div class="co-name">上海夺畅网络技术有限公司 · XTransfer</div>
+        <div class="co-en">B2B外贸金融第一平台 · 独角兽 71亿估值</div>
+        <div class="co-tags"><span class="tag t2">B2B外贸专注</span><span class="tag t6">独角兽</span><span class="tag t5">AI大模型</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2017年5月 · 总部：上海</p><p><strong>定位：</strong>专注B2B实物外贸（非电商），差异化赛道</p><p><strong>规模：</strong>70万+外贸企业客户，2200+员工，中国出口每100元有1.5元经其处理</p><p><strong>2025年1月：</strong>收购银联电子支付，补齐国内支付牌照</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么做得好</div><ul><li>✅ 6位创始人全部来自Visa/PayPal/蚂蚁，天然拥有银行关系网络</li><li>✅ 反洗钱风控能力行业领先，与花旗/德意志/摩根大通深度合作</li><li>✅ TradePilot大模型（2024年）推动AI化运营</li><li>✅ B2B外贸细分赛道，竞争烈度低于B2C跨境</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 6位联合创始人（均来自阿里/蚂蚁系）</div><div class="exec-grid"><div class="exec"><div class="exec-name">邓国标</div><div class="exec-role">CEO·创始人</div><div class="exec-bg">复旦大学 · Visa→支付宝→蚂蚁，10年+管理经验</div></div><div class="exec"><div class="exec-name">姚伟春</div><div class="exec-role">CRO</div><div class="exec-bg">浙大 · PayPal→蚂蚁风控，大数据反洗钱专家</div></div><div class="exec"><div class="exec-name">郑凯</div><div class="exec-role">CSO</div><div class="exec-bg">阿里B2B→蚂蚁→阿里云，12年阿里系经验</div></div><div class="exec"><div class="exec-name">刘艳芳</div><div class="exec-role">CTO</div><div class="exec-bg">阿里技术资深专家，从0构建B2B支付平台</div></div><div class="exec"><div class="exec-name">邓先亮</div><div class="exec-role">CMO</div><div class="exec-bg">PayPal→蚂蚁，8年跨境电商市场经验</div></div><div class="exec"><div class="exec-name">孙霄谷</div><div class="exec-role">CFO</div><div class="exec-bg">蚂蚁国际部财务，主导海外拓展和E轮融资</div></div></div></div>
+  </div>
+
+  <!-- Airwallex -->
+  <div id="tab-cross-x4" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">Air</div>
+      <div>
+        <div class="co-name">Airwallex（空中云汇）</div>
+        <div class="co-en">澳洲起家 · 全球企业金融平台 · 独角兽 55亿美元估值</div>
+        <div class="co-tags"><span class="tag t3">全球B2B</span><span class="tag t6">独角兽55亿美元</span><span class="tag t5">API基础设施</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2015年 · 总部：澳大利亚墨尔本</p><p><strong>规模：</strong>年处理约1000亿美元，服务10万+企业，年收入近5亿美元</p><p><strong>进入中国：</strong>2023年收购广州商物通（持牌机构），获国内牌照</p><p><strong>业务：</strong>全球企业账户+API金融基础设施，对标Stripe</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么做得好</div><ul><li>✅ 产品国际化程度最高，受欧美企业客户欢迎</li><li>✅ API优先，深度嵌入客户系统，粘性极强</li><li>✅ 腾讯+红杉+Salesforce+Visa等顶级股东</li><li>✅ 已持中国内地牌照，双向服务出海企业和外资</li><li>❌ 国内品牌认知弱于本土玩家</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">Jack Zhang</div><div class="exec-role">CEO·联合创始人</div><div class="exec-bg">墨尔本大学，曾在ANZ银行工作，华裔澳洲创业者。在墨尔本一家中餐厅讨论餐厅支付费率过高时萌生创业想法</div></div><div class="exec"><div class="exec-name">Max Li</div><div class="exec-role">CTO·联合创始人</div><div class="exec-bg">支撑API金融基础设施体系，主导全球多货币清结算技术架构</div></div><div class="exec"><div class="exec-name">Lucy Liu</div><div class="exec-role">President·联合创始人</div><div class="exec-bg">主导全球市场拓展、政府关系维护及战略合作</div></div></div></div>
+    <div class="co-blk"><div class="co-blk-t">🏦 投资方</div><div class="chips"><span class="chip">腾讯</span><span class="chip">红杉中国</span><span class="chip">Salesforce Ventures</span><span class="chip">Visa</span><span class="chip">Lone Pine Capital</span><span class="chip">Square Peg</span></div></div>
+  </div>
+
+  <!-- 万里汇 -->
+  <div id="tab-cross-x5" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#047857,#065f46)">WF</div>
+      <div>
+        <div class="co-name">万里汇（WorldFirst）</div>
+        <div class="co-en">蚂蚁集团全资子公司 · 阿里生态跨境支付</div>
+        <div class="co-tags"><span class="tag t3">B2B跨境</span><span class="tag t2">蚂蚁系</span><span class="tag t1">阿里生态导流</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2004年（英国）；2019年蚂蚁集团收购</p><p><strong>总部：</strong>英国伦敦 + 中国杭州</p><p><strong>最大优势：</strong>阿里国际站/速卖通/Lazada等平台卖家天然导流</p><p><strong>服务：</strong>跨境电商收款、外汇兑换、企业账户</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么做得好</div><ul><li>✅ 阿里生态流量入口无人匹敌，获客成本极低</li><li>✅ 英国老牌金融机构资质，欧洲合规基础扎实</li><li>✅ 蚂蚁支付技术赋能，产品力强</li><li>❌ 过度依赖阿里生态，独立商业拓展能力较弱</li><li>❌ 蚂蚁监管风波影响整体战略节奏</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 管理团队</div><div class="exec-grid"><div class="exec"><div class="exec-name">蚂蚁国际业务管理</div><div class="exec-role">由蚂蚁集团统一管理</div><div class="exec-bg">万里汇管理层融入蚂蚁国际事业板块；蚂蚁集团CEO井贤栋负责整体战略方向，万里汇团队执行本地化落地</div></div></div></div>
+  </div>
+
+  <!-- Payoneer -->
+  <div id="tab-cross-x6" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#ff6b35,#e55a2b)">Pay</div>
+      <div>
+        <div class="co-name">Payoneer（派安盈）</div>
+        <div class="co-en">纳斯达克上市 PAYO · 自由职业者和中小卖家跨境收款</div>
+        <div class="co-tags"><span class="tag t4">纳斯达克上市</span><span class="tag t3">跨境B2C/B2B</span><span class="tag t1">2025年收购易联支付进入中国</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2005年 · 总部：纽约</p><p><strong>上市：</strong>纳斯达克（PAYO）</p><p><strong>2024年：</strong>营收9.78亿美元（同增18%），B2B交易量同增42%，总交易额800亿美元</p><p><strong>2025年：</strong>收购易联支付，成为第三家持中国内地牌照的外资支付公司</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么做得好</div><ul><li>✅ 用中国身份即可注册，门槛最低，服务最广泛的跨境自由职业者</li><li>✅ 与Upwork/Fiverr/亚马逊深度合作，导流稳定</li><li>✅ 已在中国合法持牌，本土化进一步加深</li><li>✅ B2B交易增长42%，企业客户快速扩张</li><li>❌ 个人账户安全事件历史上影响品牌信任</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">John Caplan</div><div class="exec-role">CEO</div><div class="exec-bg">2021年接任CEO，原美国运通/eBay高管背景，主导Payoneer向B2B企业级市场转型，并推动收购易联支付进入中国</div></div><div class="exec"><div class="exec-name">Bo Waranowsky</div><div class="exec-role">CFO</div><div class="exec-bg">金融背景，负责上市公司财务管理及资本市场关系</div></div></div></div>
+  </div>
+
+  <!-- Wise -->
+  <div id="tab-cross-x7" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#16a34a,#15803d)">Wise</div>
+      <div>
+        <div class="co-name">Wise（前TransferWise）</div>
+        <div class="co-en">伦交所上市 · 真实汇率+低手续费跨境汇款标杆</div>
+        <div class="co-tags"><span class="tag t4">伦交所上市</span><span class="tag t3">跨境B2C/B2B</span><span class="tag t2">透明低费</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2011年（爱沙尼亚/英国）</p><p><strong>上市：</strong>2021年 伦敦证交所（直接上市）</p><p><strong>规模：</strong>年处理交易额超1000亿英镑，1600万+用户</p><p><strong>特点：</strong>以"mid-market rate（真实汇率）"为核心卖点，透明手续费</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么做得好</div><ul><li>✅ "真实汇率"理念击中痛点，用户信任度极高</li><li>✅ 费率透明，在传统银行3%汇差面前极具竞争力</li><li>✅ Wise Business向企业跨境延伸，客群扩展</li><li>✅ 欧洲最重要的跨境汇款基础设施，监管合规</li><li>❌ 中国市场目前暂未开展业务</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">Kristo Käärmann</div><div class="exec-role">CEO·联合创始人</div><div class="exec-bg">爱沙尼亚人，曾在德勤和Skype工作。与好友Taavet Hinrikus（Skype第一位员工）在伦敦打工时苦于银行汇款费用高昂，联合创立TransferWise</div></div><div class="exec"><div class="exec-name">Taavet Hinrikus</div><div class="exec-role">联合创始人·前主席</div><div class="exec-bg">Skype第一位员工，将Skype"颠覆通信"的理念带入跨境汇款，已退出日常运营</div></div></div></div>
+  </div>
+
+  <!-- SUNRATE -->
+  <div id="tab-cross-x8" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#ea580c,#c2410c)">SR</div>
+      <div>
+        <div class="co-name">寻汇SUNRATE</div>
+        <div class="co-en">新加坡总部 · 亚洲企业财资管理 · 2025年收购传化支付进入中国</div>
+        <div class="co-tags"><span class="tag t3">企业财资B2B</span><span class="tag t2">新加坡总部</span><span class="tag t5">2025年入华</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2016年 · 总部：新加坡</p><p><strong>2025年：</strong>收购传化支付，获得中国内地支付牌照（待央行最终审批）</p><p><strong>定位：</strong>面向企业的全球支付与财资管理解决方案，对标Airwallex</p><p><strong>优势市场：</strong>东南亚、中东、中国跨境</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 竞争分析</div><ul><li>✅ 新加坡监管背景，东南亚金融中心地位</li><li>✅ 企业财资管理（Treasury Management）差异化定位</li><li>✅ 通过收购传化支付曲线进入中国市场</li><li>❌ 知名度远不及Airwallex，品牌建设仍在早期</li><li>❌ 中国牌照尚待最终监管审批</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">Shawn Qin</div><div class="exec-role">CEO·联合创始人</div><div class="exec-bg">金融科技背景，曾在汇丰/德意志银行等国际金融机构任职，深厚的亚太区银行关系网络是核心资产</div></div></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== 加密支付 ===== -->
+<div id="sec-crypto" style="display:none">
+<div class="section">
+  <div class="section-hd"><div class="ico">₿</div>加密支付生态全景 <span class="crypto-badge">🔥 最热赛道</span></div>
+  <p style="font-size:13px;color:#94a3b8;margin-bottom:20px">2024年稳定币支付额27.6万亿美元，首次超越Visa+Mastercard之和。Stripe以<strong style="color:#e2e8f0">11亿美元</strong>收购Bridge，Mastercard以<strong style="color:#e2e8f0">18亿美元</strong>收购BVNK，加密支付已进入传统金融主战场。</p>
+
+  <!-- 生态地图 -->
+  <div class="eco-row" style="margin-bottom:20px">
+    <div class="eco-box"><div class="eco-icon">🏦</div><div class="eco-name">稳定币发行层</div><div class="eco-role">Circle(USDC) · Tether(USDT) · PayPal PYUSD</div></div>
+    <div class="eco-box"><div class="eco-icon">🔧</div><div class="eco-name">基础设施层</div><div class="eco-role">Fireblocks · Bridge · ZeroHash · Conduit</div></div>
+    <div class="eco-box"><div class="eco-icon">🌐</div><div class="eco-name">企业支付层</div><div class="eco-role">BVNK · Yellow Card · dLocal · Triple-A</div></div>
+    <div class="eco-box"><div class="eco-icon">💳</div><div class="eco-name">消费者层</div><div class="eco-role">RedotPay · Crypto.com · MoonPay · Wirex</div></div>
+  </div>
+
+  <div class="tab-wrap">
+    <button class="tab-btn active" onclick="showTab('crypto','cr1')">BVNK 🔥已被收购</button>
+    <button class="tab-btn" onclick="showTab('crypto','cr2')">RedotPay 🦄</button>
+    <button class="tab-btn" onclick="showTab('crypto','cr3')">Circle (USDC)</button>
+    <button class="tab-btn" onclick="showTab('crypto','cr4')">Fireblocks</button>
+    <button class="tab-btn" onclick="showTab('crypto','cr5')">Bridge (Stripe)</button>
+    <button class="tab-btn" onclick="showTab('crypto','cr6')">MoonPay</button>
+    <button class="tab-btn" onclick="showTab('crypto','cr7')">Yellow Card</button>
+  </div>
+
+  <!-- BVNK -->
+  <div id="tab-crypto-cr1" class="tab-content active">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">BVNK</div>
+      <div>
+        <div class="co-name">BVNK</div>
+        <div class="co-en">稳定币企业级支付基础设施 · 2026年3月被Mastercard以18亿美元收购</div>
+        <div class="co-tags"><span class="tag t6">稳定币基础设施</span><span class="tag acq-badge">🎯 Mastercard 18亿美元收购</span><span class="tag t1">企业B2B</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2021年 · 总部：英国伦敦</p><p><strong>创始人：</strong>三位南非企业家 — Jesse Hemson-Struthers (CEO)、Donald Jackson (CTO)、Chris Harmse (CBO)</p><p><strong>融资：</strong>A轮4000万（Tiger Global领投），B轮5000万（Haun Ventures+Coinbase Ventures，估值7.5亿美元）；此后Visa和Citi Ventures战略投资</p><p><strong>体量：</strong>处理交易额超150亿美元，合作伙伴：Visa Direct、连连全球、dLocal、Worldpay</p><p><strong>结局：</strong>2026年3月被Mastercard以最高18亿美元（约30亿兰特）收购，三位创始人成为亿万富翁</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么做得好·为什么被收购</div><ul><li>✅ 唯一覆盖"稳定币+法币"全链路的企业级平台，让二者近乎互换</li><li>✅ 西班牙VASP牌照（高于东欧国家），吸引巴克莱/BBVA/德银/桑坦德等顶级欧洲银行合作</li><li>✅ Stripe收购Bridge（11亿）的"验证效应"让Mastercard加速出手</li><li>✅ 覆盖拉美、非洲、亚洲B2B支付和财资管理，新兴市场布局领先</li><li>✅ API优先架构，企业接入简单，粘性极强</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">Jesse Hemson-Struthers</div><div class="exec-role">CEO·联合创始人</div><div class="exec-bg">南非连续创业者，曾将电商公司卖给Naspers（2014）、游戏公司卖给Sportradar（2017）。2014年开始专注金融科技，此前联合创立加密交易所CoinDirect</div></div><div class="exec"><div class="exec-name">Donald Jackson</div><div class="exec-role">CTO·联合创始人</div><div class="exec-bg">企业级系统和区块链技术专家。曾创立CoinDirect、Cue（客户互动平台）和Verity（防欺诈服务）</div></div><div class="exec"><div class="exec-name">Chris Harmse</div><div class="exec-role">CBO·联合创始人</div><div class="exec-bg">特许金融分析师（CFA），前宏观/加密基金合伙人，深厚的FX交易和金融产品设计经验</div></div></div></div>
+    <div class="co-blk"><div class="co-blk-t">🏦 主要投资方（收购前）</div><div class="chips"><span class="chip">Tiger Global</span><span class="chip">Haun Ventures</span><span class="chip">Coinbase Ventures</span><span class="chip">DRW Venture Capital</span><span class="chip">Visa（战略）</span><span class="chip">Citi Ventures（战略）</span></div></div>
+    <div class="insight"><p>🎯 <strong>BVNK被收购的战略意义：</strong>Mastercard花18亿美元买的不是收入（BVNK仍在早期），而是买了"稳定币基础设施"的入场券。这与Stripe以11亿买Bridge同出一辙——传统支付巨头用M&A替代自研，以换取在加密支付时代的战略位置。</p></div>
+  </div>
+
+  <!-- RedotPay -->
+  <div id="tab-crypto-cr2" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#e11d48,#be123c)">Rdot</div>
+      <div>
+        <div class="co-name">RedotPay</div>
+        <div class="co-en">香港 · 加密支付卡+稳定币 · 独角兽估值10亿美元+</div>
+        <div class="co-tags"><span class="tag t5">稳定币消费卡</span><span class="tag t6">独角兽</span><span class="tag t2">C端+B端</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2023年4月 · 总部：香港</p><p><strong>创始人：</strong>Michael Gao（CEO）、Jonathan Chan（联合创始人·合作负责人）</p><p><strong>融资历程：</strong>A轮4000万美元（Lightspeed领投，HSG/Galaxy/DST/Accel/Vertex参投）→ 战略轮4700万（Coinbase Ventures领投）→ B轮1.07亿（Goodwater领投，Pantera/Blockchain Capital/Circle Ventures参投）→ 总融资约2亿美元</p><p><strong>规模：</strong>600万+注册用户（100+市场），年化支付额100亿美元，年化营收1.5亿美元，实现盈利</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么做得好</div><ul><li>✅ 两年内从0到100亿美元年化支付额，增速惊人</li><li>✅ 产品极简：存入稳定币→即时批准虚拟/实体卡→全球1.3亿+商户消费</li><li>✅ 针对"无银行账户人群"，中东/非洲/拉美需求爆发</li><li>✅ 香港VASP牌照+MSO牌照，合规先行</li><li>✅ Circle Ventures入股，与USDC生态深度绑定</li><li>✅ Global Payout功能（2025.06）：稳定币直接打入本地银行账户或电子钱包</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">Michael Gao</div><div class="exec-role">CEO·联合创始人</div><div class="exec-bg">连续创业者，深耕加密金融领域。其核心洞察是：数十亿无银行账户的人群持有加密资产却无法消费，RedotPay成为连接加密世界与真实消费场景的桥梁</div></div><div class="exec"><div class="exec-name">Jonathan Chan</div><div class="exec-role">联合创始人·合作负责人</div><div class="exec-bg">负责全球合作伙伴关系拓展，推动与Visa/Mastercard网络及各地合规金融机构的接入</div></div></div></div>
+    <div class="co-blk"><div class="co-blk-t">🏦 投资方（顶级阵容）</div><div class="chips"><span class="chip">Lightspeed</span><span class="chip">HSG（原红杉中国）</span><span class="chip">Galaxy Ventures</span><span class="chip">Goodwater Capital</span><span class="chip">Pantera Capital</span><span class="chip">Blockchain Capital</span><span class="chip">Circle Ventures</span><span class="chip">Coinbase Ventures</span><span class="chip">DST Global</span><span class="chip">Accel</span></div></div>
+    <div class="insight"><p>🚀 <strong>RedotPay的增长秘密：</strong>成立仅2年，但抓住了"稳定币+支付卡"这个完美结合点。无银行账户的用户可以用USDT/USDC在Visa网络覆盖的1.3亿+商户消费，绕过了传统银行开户的繁琐门槛。这在中东、非洲、拉美等新兴市场引发爆发式增长。</p></div>
+  </div>
+
+  <!-- Circle -->
+  <div id="tab-crypto-cr3" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#2563eb,#1e40af)">USDC</div>
+      <div>
+        <div class="co-name">Circle Internet Group</div>
+        <div class="co-en">USDC发行商 · NYSE上市(CRCL) · 市值280亿美元+</div>
+        <div class="co-tags"><span class="tag t6">稳定币发行</span><span class="tag t4">NYSE上市</span><span class="tag t1">全球合规</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2013年 · 总部：纽约</p><p><strong>上市：</strong>2025年6月 NYSE，IPO募资12亿美元；上市第二天股价涨247%，市值达286亿美元</p><p><strong>USDC：</strong>市值650亿美元+（2025年，全球第二大稳定币）</p><p><strong>营收：</strong>2025年全年约7.7亿美元（同增77%）；收入来源：96%以上来自USDC储备国债利息</p><p><strong>牌照：</strong>美国46个州+DC+英国+EU（法国EMI）+新加坡MPI+UAE+日本等</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么重要</div><ul><li>✅ USDC是最合规的稳定币，机构信任度最高</li><li>✅ Circle Payments Network（CPN）：类SWIFT的稳定币支付网络，已在巴西/香港/墨西哥/尼日利亚开通</li><li>✅ Arc区块链（2025.10公测）：专为支付设计的L1链，USDC为gas币，子秒级结算</li><li>✅ 正在从"稳定币发行商"进化为"支付基础设施公司"</li><li>⚠️ 96%收入依赖利息，利率下行是最大风险</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">Jeremy Allaire</div><div class="exec-role">CEO·联合创始人·主席</div><div class="exec-bg">连续创业者，曾创立Allaire Corp（ColdFusion平台）和Brightcove（视频平台，2012年IPO）。2013年创立Circle，用10年将USDC打造成全球最合规的稳定币，是行业最重要的监管倡导者</div></div><div class="exec"><div class="exec-name">Heath Tarbert</div><div class="exec-role">总裁</div><div class="exec-bg">前CFTC（美国商品期货交易委员会）主席，加入Circle负责监管关系，是公司最重要的"政府关系资产"</div></div><div class="exec"><div class="exec-name">Li Fan</div><div class="exec-role">CTO·AI负责人</div><div class="exec-bg">负责技术架构和AI战略，推动Arc区块链落地</div></div></div></div>
+  </div>
+
+  <!-- Fireblocks -->
+  <div id="tab-crypto-cr4" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#0369a1,#0284c7)">FB</div>
+      <div>
+        <div class="co-name">Fireblocks</div>
+        <div class="co-en">数字资产基础设施 · 机构级 · 估值80亿美元</div>
+        <div class="co-tags"><span class="tag t1">机构基础设施</span><span class="tag t6">稳定币网络</span><span class="tag t3">B2B企业</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2018年 · 总部：纽约</p><p><strong>估值：</strong>80亿美元（2022年融资后）</p><p><strong>规模：</strong>2024年处理稳定币交易超1.5万亿美元；2025年7月单月稳定币交易2120亿美元</p><p><strong>客户：</strong>Worldpay、ZeroHash、ABN AMRO、MoonPay、Bridge、Nuvei、Banking Circle等300+机构</p><p><strong>2025年：</strong>推出Fireblocks Network for Payments，多稳定币支付网络，类SWIFT定位</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么重要</div><ul><li>✅ 全球10-15%的USDC/USDT交易经由Fireblocks路由</li><li>✅ MPC（多方计算）安全技术行业最强，每年投入3500万+美元安全预算</li><li>✅ "中立网络"定位：不发行稳定币，服务所有稳定币发行商</li><li>✅ 从加密托管→扩展到支付网络，商业模式升维</li><li>✅ 连接40+机构（Bridge/Circle/Yellow Card等），形成生态护城河</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">Michael Shaulov</div><div class="exec-role">CEO·联合创始人</div><div class="exec-bg">以色列网络安全专家，曾在Check Point Software担任全球产品管理VP。将网络安全的精密思维带入数字资产保管领域，创立行业标准</div></div><div class="exec"><div class="exec-name">Idan Ofrat</div><div class="exec-role">CPO·联合创始人</div><div class="exec-bg">前Check Point技术专家，与Shaulov共同构建MPC多方计算钱包技术，是Fireblocks安全架构的核心设计者</div></div></div></div>
+    <div class="co-blk"><div class="co-blk-t">🏦 投资方</div><div class="chips"><span class="chip">Sequoia</span><span class="chip">Paradigm</span><span class="chip">Ribbit Capital</span><span class="chip">General Atlantic</span><span class="chip">Spark Capital</span></div></div>
+  </div>
+
+  <!-- Bridge -->
+  <div id="tab-crypto-cr5" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#4338ca,#3730a3)">Bridge</div>
+      <div>
+        <div class="co-name">Bridge（已被Stripe以11亿美元收购）</div>
+        <div class="co-en">稳定币API基础设施 · Stripe旗下 · 2024年最大加密收购案</div>
+        <div class="co-tags"><span class="tag acq-badge">🎯 Stripe 11亿美元收购</span><span class="tag t6">稳定币API</span><span class="tag t1">企业B2B</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2022年 · 总部：旧金山</p><p><strong>创始人：</strong>Zach Abrams（前Coinbase）、Sean Yu（前Square/Block）</p><p><strong>融资：</strong>Haun Ventures领投5800万美元（Sequoia/Ribbit/Index参投）</p><p><strong>被收购：</strong>2024年10月，Stripe以11亿美元收购——加密历史上最大收购</p><p><strong>产品：</strong>稳定币API，让企业一行代码接入USDC/USDT收发款</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么值11亿美元</div><ul><li>✅ 创始人来自Coinbase+Square，对稳定币生态理解深刻</li><li>✅ API极简，3行代码完成稳定币收付款，开发者体验极佳</li><li>✅ 波兰EMI牌照，欧洲合规出发</li><li>✅ Stripe看中的是"稳定币基础设施入场券"，不是当期收入</li><li>✅ 2025年配合Stripe推出Tempo区块链，战略价值进一步释放</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">Zach Abrams</div><div class="exec-role">CEO·联合创始人</div><div class="exec-bg">前Coinbase高管，深度了解稳定币合规与产品设计，是Bridge产品极简风格的主要设计者</div></div><div class="exec"><div class="exec-name">Sean Yu</div><div class="exec-role">CTO·联合创始人</div><div class="exec-bg">前Square/Block工程师，主导Bridge API架构，使稳定币接入如信用卡接入一样简单</div></div></div></div>
+    <div class="insight"><p>💡 <strong>Bridge的故事：</strong>2022年成立，不到两年被Stripe以11亿美元收购——加密历史最大收购。这个故事告诉所有创业者：在稳定币基础设施赛道，速度、合规和产品体验是比体量更重要的资产。Stripe的Patrick Collison说："如果把Bridge作为独立产品发布，我们会叫它Stripe for Stablecoins。"</p></div>
+  </div>
+
+  <!-- MoonPay -->
+  <div id="tab-crypto-cr6" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#7e22ce,#6d28d9)">Moon</div>
+      <div>
+        <div class="co-name">MoonPay</div>
+        <div class="co-en">加密货币入金/出金 · 消费者C端 · 估值35亿美元</div>
+        <div class="co-tags"><span class="tag t5">C端消费者</span><span class="tag t6">加密入出金</span><span class="tag t3">稳定币卡</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2018年 · 总部：佛罗里达迈阿密</p><p><strong>估值：</strong>35亿美元（2022年融资后，最新估值有所调整）</p><p><strong>核心：</strong>C端加密货币入金（法币→加密）和出金（加密→法币）最主流入口之一</p><p><strong>2025年：</strong>收购Iron（稳定币技术公司）；与Mastercard合作，用户可将稳定币关联至Mastercard卡消费</p><p><strong>客户：</strong>服务超20万个Web3应用，是消费级加密支付"最后一公里"解决方案</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么重要</div><ul><li>✅ C端用户进入加密世界最主要的通道之一</li><li>✅ 2025年收购Iron，进入稳定币发行/管理领域</li><li>✅ Mastercard战略合作，稳定币+传统卡网络打通</li><li>✅ NFT/Web3的繁荣期中积累了大量用户和开发者生态</li><li>❌ 市场受加密周期波动影响较大</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">Ivan Soto-Wright</div><div class="exec-role">CEO·联合创始人</div><div class="exec-bg">英国人，在迈阿密创立MoonPay。战略眼光敏锐，提前布局NFT市场，使MoonPay成为顶级艺术家和名人进入Web3的首选通道</div></div><div class="exec"><div class="exec-name">Victor Faramond</div><div class="exec-role">联合创始人</div><div class="exec-bg">法国技术创业者，负责技术架构和欧洲市场拓展</div></div></div></div>
+    <div class="co-blk"><div class="co-blk-t">🏦 投资方</div><div class="chips"><span class="chip">Tiger Global</span><span class="chip">Coatue</span><span class="chip">Paradigm</span><span class="chip">Justin Bieber等知名人士</span></div></div>
+  </div>
+
+  <!-- Yellow Card -->
+  <div id="tab-crypto-cr7" class="tab-content">
+    <div class="co-hdr">
+      <div class="co-logo" style="background:linear-gradient(135deg,#ca8a04,#a16207)">YC</div>
+      <div>
+        <div class="co-name">Yellow Card Financial</div>
+        <div class="co-en">非洲稳定币支付基础设施 · 20个国家 · 领跑新兴市场</div>
+        <div class="co-tags"><span class="tag t4">非洲市场</span><span class="tag t6">稳定币汇款</span><span class="tag t2">新兴市场</span></div>
+      </div>
+    </div>
+    <div class="co-grid">
+      <div class="co-blk"><div class="co-blk-t">📋 基本信息</div><p><strong>成立：</strong>2016年 · 总部：美国特拉华（运营总部：拉各斯）</p><p><strong>覆盖：</strong>非洲20个国家，是非洲稳定币支付市场份额最大的公司</p><p><strong>融资：</strong>总融资1.7亿美元（Polychain Capital等领投）</p><p><strong>核心痛点：</strong>非洲本地货币汇率崩溃+通胀+美元荒，稳定币是"数字美元"最佳替代品</p></div>
+      <div class="co-blk"><div class="co-blk-t">⚡ 为什么重要</div><ul><li>✅ 非洲稳定币采用率全球最高（9.3% SSA居民，尼日利亚47%成人持有加密资产）</li><li>✅ 本地法币（奈拉/西迪等）换稳定币，对抗货币贬值</li><li>✅ 跨境汇款场景：非洲僑民向家人汇款，比Western Union快20倍、便宜90%</li><li>✅ Fireblocks网络成员，与Circle/Bridge等顶级基础设施打通</li></ul></div>
+    </div>
+    <div class="co-blk" style="margin-bottom:12px"><div class="co-blk-t">👤 核心高管</div><div class="exec-grid"><div class="exec"><div class="exec-name">Chris Maurice</div><div class="exec-role">CEO·联合创始人</div><div class="exec-bg">美国人，在大学期间发现非洲国家无法购买比特币的困境。毕业后直接前往非洲创业，将稳定币带入20个非洲国家的普通民众手中</div></div></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== 对比分析 ===== -->
+<div id="sec-compare" style="display:none">
+<div class="section">
+  <div class="section-hd"><div class="ico">📊</div>全球支付公司横向对比总表</div>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>公司</th><th>赛道</th><th>上市/估值</th><th>营收规模</th><th>核心壁垒</th><th>创始人背景</th><th>最新动态</th></tr></thead>
+    <tbody>
+      <tr><td><strong>连连数字</strong></td><td>跨境B2B</td><td>港股上市</td><td>10.28亿元(2023)</td><td>全球64项牌照，美运通合资</td><td>国内支付老兵</td><td>LOOP AI集成DeepSeek</td></tr>
+      <tr><td><strong>PingPong</strong></td><td>跨境电商</td><td>未上市</td><td>未披露</td><td>低费率+60+牌照</td><td>浙大系技术创业</td><td>持续扩张欧美市场</td></tr>
+      <tr><td><strong>XTransfer</strong></td><td>B2B外贸金融</td><td>独角兽71亿</td><td>未披露</td><td>AML风控+银行关系</td><td>全员Visa/蚂蚁系</td><td>收购银联电子支付牌照</td></tr>
+      <tr><td><strong>汇付天下</strong></td><td>国内B2B收单</td><td>港股上市</td><td>约30亿+</td><td>商户SaaS+线下网络</td><td>支付宝老兵</td><td>推进跨境二次成长</td></tr>
+      <tr><td><strong>嘉联支付</strong></td><td>国内+跨境</td><td>母公司A股</td><td>约20亿</td><td>POS线下网络</td><td>硬件+支付背景</td><td>Paykka品牌海外布局</td></tr>
+      <tr><td><strong>易宝支付</strong></td><td>国内垂直B2B</td><td>未上市</td><td>未披露</td><td>行业定制+银联股东</td><td>清华+连续创业者</td><td>深化行业垂直服务</td></tr>
+      <tr><td><strong>Airwallex</strong></td><td>全球企业金融</td><td>独角兽55亿$</td><td>~5亿美元</td><td>API基础设施+技术</td><td>华裔澳洲创业者</td><td>收购国内牌照，双向服务</td></tr>
+      <tr><td><strong>Wise</strong></td><td>跨境个人汇款</td><td>伦交所上市</td><td>约11亿英镑</td><td>真实汇率+极简产品</td><td>爱沙尼亚+Skype系</td><td>向Wise Business拓展</td></tr>
+      <tr><td><strong>Payoneer</strong></td><td>跨境C端/B2B</td><td>纳斯达克上市</td><td>9.78亿美元(2024)</td><td>低门槛+平台合作</td><td>以色列创业者</td><td>收购易联支付入华</td></tr>
+      <tr><td><strong>BVNK</strong></td><td>加密企业支付</td><td>被Mastercard18亿$收购</td><td>未披露</td><td>稳定币+法币全链路</td><td>南非连续创业者</td><td>2026.03 Mastercard收购</td></tr>
+      <tr><td><strong>RedotPay</strong></td><td>加密消费者卡</td><td>独角兽10亿$+</td><td>1.5亿美元年化</td><td>稳定币+Visa网络</td><td>华裔创业者</td><td>B轮1.07亿；6M+用户</td></tr>
+      <tr><td><strong>Circle (USDC)</strong></td><td>稳定币发行</td><td>NYSE上市，市值280亿$</td><td>7.7亿美元(2025)</td><td>最合规稳定币+Arc链</td><td>美国连续创业者</td><td>IPO暴涨675%；Arc上线</td></tr>
+      <tr><td><strong>Fireblocks</strong></td><td>加密基础设施</td><td>估值80亿$</td><td>未披露</td><td>MPC安全+机构网络</td><td>以色列网络安全背景</td><td>推出多稳定币支付网络</td></tr>
+      <tr><td><strong>Bridge (Stripe)</strong></td><td>稳定币API</td><td>11亿美元被Stripe收购</td><td>未披露</td><td>极简API+Stripe生态</td><td>前Coinbase/Square</td><td>配合Stripe推Tempo链</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><strong>⚠️ 注：</strong>估值和营收数据来自各公司公开信息，部分为年化或最新披露数据，仅供参考。加密公司数据因信息不透明，可能存在差异。</div>
+</div>
+</div>
+
+<!-- ===== 成功因素 ===== -->
+<div id="sec-factors" style="display:none">
+<div class="section">
+  <div class="section-hd"><div class="ico">🔑</div>支付公司做好的核心决定因素</div>
+  <div class="factor-grid">
+    <div class="fcard" style="border-color:#6366f1"><h4>🏛 1. 牌照与合规</h4><p>支付的准入门槛。国内需央行牌照；跨境需各国监管牌照；加密需VASP/MSO/EMI。<strong style="color:#e2e8f0">没有牌照=没有银行账户=业务无法运转。</strong></p></div>
+    <div class="fcard" style="border-color:#3b82f6"><h4>🏦 2. 银行关系网络</h4><p>传统支付最核心的隐性壁垒。银行对AML要求极高，没有银行通道=无法清算。XTransfer能做B2B外贸，正是因为获得花旗/德意志/摩根大通信任。</p></div>
+    <div class="fcard" style="border-color:#10b981"><h4>🛡 3. 风控与AML能力</h4><p>支付机构的命门。一次重大合规失败=银行关闭账户=业务崩溃。数据积累越多，风控模型越准，形成正向飞轮。这也是为什么稳定币公司都强调AML合规。</p></div>
+    <div class="fcard" style="border-color:#f59e0b"><h4>🎯 4. 精准客户定位</h4><p>做"大而全"远不如做"专而精"。XTransfer只做B2B外贸、PingPong主攻亚马逊卖家、Yellow Card聚焦非洲——专注带来深度服务、口碑和定价权。</p></div>
+    <div class="fcard" style="border-color:#8b5cf6"><h4>💻 5. 技术与API能力</h4><p>对于B2B支付，API接入的深度、结算速度、多币种管理决定客户粘性。Stripe/Bridge/Airwallex以技术见长；稳定币赛道中API优先架构是必选项。</p></div>
+    <div class="fcard" style="border-color:#ec4899"><h4>👥 6. 创始团队背景</h4><p>支付强烈依赖从业经验。来自PayPal/Visa/蚂蚁/Coinbase/银联的团队，天然有银行关系、合规经验和产品Know-how。BVNK团队此前做过CoinDirect，Bridge团队来自Coinbase+Square——背景即竞争力。</p></div>
+    <div class="fcard" style="border-color:#06b6d4"><h4>🌐 7. 生态与流量入口</h4><p>万里汇背靠阿里国际站；PayPal掌控国际闭环；亚马逊的卖家选择PingPong或连连。<strong style="color:#e2e8f0">流量入口决定获客成本，而获客成本决定商业模式能否走通。</strong></p></div>
+    <div class="fcard" style="border-color:#f97316"><h4>💰 8. 资本与并购</h4><p>支付是重资产赛道（牌照、系统、合规团队、全球分支）。Stripe花11亿买Bridge，Mastercard花18亿买BVNK，顶级资本不惜重金布局稳定币基础设施——这本身就是最好的行业信号。</p></div>
+    <div class="fcard" style="border-color:#64748b"><h4>₿ 9. 加密/稳定币战略（新增）</h4><p>2025年的新决定性因素。稳定币支付交易额已超27万亿美元，90%的金融机构在探索稳定币集成。<strong style="color:#e2e8f0">未来5年，支付公司的天花板取决于能否把稳定币集成进核心产品。</strong></p></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-hd"><div class="ico">🏢</div>支付公司通用组织架构</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+    <div style="background:#1e2535;border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,0.05)"><div style="font-size:20px;margin-bottom:6px">💼</div><div style="font-weight:700;font-size:12px;color:#e2e8f0;margin-bottom:4px">产品技术</div><div style="font-size:11px;color:#64748b">支付系统/风控/清结算平台/API·SDK/区块链集成</div></div>
+    <div style="background:#1e2535;border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,0.05)"><div style="font-size:20px;margin-bottom:6px">🛡</div><div style="font-weight:700;font-size:12px;color:#e2e8f0;margin-bottom:4px">合规风控</div><div style="font-size:11px;color:#64748b">AML/KYC/牌照申请维护/监管沟通/数据安全</div></div>
+    <div style="background:#1e2535;border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,0.05)"><div style="font-size:20px;margin-bottom:6px">📈</div><div style="font-weight:700;font-size:12px;color:#e2e8f0;margin-bottom:4px">销售与BD</div><div style="font-size:11px;color:#64748b">平台合作/商户拓展/品牌市场/客户成功</div></div>
+    <div style="background:#1e2535;border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,0.05)"><div style="font-size:20px;margin-bottom:6px">🏦</div><div style="font-weight:700;font-size:12px;color:#e2e8f0;margin-bottom:4px">金融运营</div><div style="font-size:11px;color:#64748b">资金管理/银行关系/外汇/财务清算/稳定币储备</div></div>
+    <div style="background:#1e2535;border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,0.05)"><div style="font-size:20px;margin-bottom:6px">🌍</div><div style="font-weight:700;font-size:12px;color:#e2e8f0;margin-bottom:4px">国际化</div><div style="font-size:11px;color:#64748b">各国分支机构/本地合规/海外银行/政府关系</div></div>
+    <div style="background:#1e2535;border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,0.05)"><div style="font-size:20px;margin-bottom:6px">🤝</div><div style="font-weight:700;font-size:12px;color:#e2e8f0;margin-bottom:4px">客户服务</div><div style="font-size:11px;color:#64748b">账户开立/KYC审核/纠纷处理/7×24支持</div></div>
+    <div style="background:#1e2535;border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,0.05)"><div style="font-size:20px;margin-bottom:6px">📊</div><div style="font-weight:700;font-size:12px;color:#e2e8f0;margin-bottom:4px">数据与AI</div><div style="font-size:11px;color:#64748b">大数据平台/AI风控模型/大模型应用/反欺诈</div></div>
+    <div style="background:linear-gradient(135deg,rgba(99,102,241,0.08),rgba(139,92,246,0.08));border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(139,92,246,0.2)"><div style="font-size:20px;margin-bottom:6px">₿</div><div style="font-weight:700;font-size:12px;color:#a78bfa;margin-bottom:4px">加密/Web3（新增）</div><div style="font-size:11px;color:#64748b">稳定币集成/区块链支付/VASP合规/DeFi接入</div></div>
+  </div>
+  <div class="insight"><p>🔮 <strong>行业终极洞察：</strong>支付行业正在经历30年一遇的重构。稳定币使"钱"第一次能够像信息一样在互联网上免费、即时、无国界流动。传统支付公司（Visa/Mastercard/Stripe）正在疯狂并购稳定币基础设施公司（BVNK/Bridge/Iron），这是最强的信号——下一个十年的支付格局，稳定币将成为新的"账户"和"管道"，而能否在这场基础设施竞赛中占位，决定着每一家支付公司的未来。</p></div>
+</div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+function showSec(name){
+  ['overview','cn','cross','crypto','compare','factors'].forEach(s=>{
+    document.getElementById('sec-'+s).style.display=s===name?'block':'none'
+  })
+  document.querySelectorAll('.nav a').forEach((a,i)=>{
+    a.classList.toggle('active',['overview','cn','cross','crypto','compare','factors'][i]===name)
+  })
+  window.scrollTo({top:80,behavior:'smooth'})
+}
+function showTab(ns,id){
+  const prefix='tab-'+ns+'-'
+  document.querySelectorAll('[id^="'+prefix+'"]').forEach(el=>el.classList.remove('active'))
+  document.getElementById(prefix+id).classList.add('active')
+  event.target.closest('.section').querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'))
+  event.target.classList.add('active')
+}
+</script>
+</body>
+</html>
